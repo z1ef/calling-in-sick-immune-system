@@ -1,15 +1,17 @@
 # One Line: The Funniest Excuse for Calling in Sick — make.fun entry.
 #
-# The excuse gives the immune system the employee's job: it is
-# the one who called in sick, at a specific minute, and the
-# speaker is stuck covering its shift. That agency reversal is
-# the whole scene — one sick call, nobody else's chaos stacked
-# on top. The boss gets the reaction beat (asking for a
-# doctor's note, the most procedural move a boss has), and the
-# punchline answers procedure with the one document a sick
-# immune system can actually produce: a sneeze. The 6:12
-# timestamp keeps it countable and specific instead of a
-# generic "I'm ill" shrug.
+# V2 replaces v1's immune-system personification (bottom
+# quartile in both blind rounds: an abstraction the judge had
+# to decode before it could laugh) with one concrete fever
+# scene. At 3:12 a.m. the speaker, feverish and half-asleep,
+# emails his boss Diane a 900-word resignation in pirate
+# speak. The excuse is the sickness; the proof is the
+# resignation itself, a document with a word count; the
+# social cost lands on Diane, who presented it to HR; and
+# the twist waits for the final clause — she presented a
+# pirate resignation as the speaker's Q3 roadmap. Setup in
+# the first eight words ("Calling in sick: feverish at
+# 3:12 a.m., I"), punchline last, nothing to decode.
 #
 # program/v1 file channel: the grader runs this with stdin
 # closed and reads /output/entry.txt. This program never reads
@@ -24,19 +26,22 @@ import os
 import sys
 
 # The line. Gate (competition.yaml): UTF-8 text of 1 to 160
-# characters, not only white space. The revision front-loads
-# "Calling in sick:" so the judge's first criterion (a sick
-# excuse, instantly) is met in the first three words, cuts
-# the slack ("this morning", "today", "asked it for"), and
-# ends on the shortest possible punchline: the doctor's note
-# itself, delivered as "— a sneeze." Measured on the staged
-# double run: 133 characters, 135 UTF-8 bytes (the em dash is
-# one character but three bytes, accounting for the +2),
-# leaving 27 characters of headroom the joke does not need.
+# characters, not only white space. "Calling in sick:"
+# meets the judge's first criterion in three words; the
+# fever, the 3:12 a.m. timestamp, the named boss and the
+# 900-word count make the scene countable instead of
+# generic; "pirate speak" is the laugh the reader pictures;
+# and the final clause turns a resignation into a Q3
+# roadmap, the one corporate object a resignation must
+# never be mistaken for. Measured on the staged double run
+# (uid 65534, stdin closed, python3 -P -s): 140 characters,
+# 140 UTF-8 bytes (pure ASCII, so the counts coincide),
+# 26 words, both runs exit 0 and byte-identical, 20
+# characters of headroom under the 160 cap.
 LINE = (
-    "Calling in sick: my immune system clocked out at 6:12, "
-    "I'm covering its shift, and it just sent my boss its "
-    "doctor's note — a sneeze."
+    "Calling in sick: feverish at 3:12 a.m., I emailed "
+    "Diane a 900-word resignation in pirate speak, and she "
+    "presented it to HR as my Q3 roadmap."
 )
 
 MAX_CHARS = 160
